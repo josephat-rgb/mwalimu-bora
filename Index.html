@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MWALIMU BORA</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:10px}header{background:#0b3d91;color:#fff;padding:15px;text-align:center;border-radius:10px}header h1{margin:0;font-size:24px}header p{margin:5px 0 0;font-size:13px}.card{background:#fff;padding:15px;border-radius:10px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)}.hidden{display:none!important}input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:14px}button{width:100%;padding:11px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin:5px 0;font-size:14px}.b{background:#0b3d91;color:#fff}.g{background:#0a7a42;color:#fff}.r{background:#d93025;color:#fff}.o{background:#ff7a00;color:#fff}.row{display:flex;gap:8px}.row>*{flex:1}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tabs button{width:auto;padding:9px 12px;background:#fff;color:#0b3d91;border:1px solid #0b3d91}.tabs button:hover{background:#0b3d91;color:#fff}.teacher{display:flex;gap:10px;align-items:center;background:#f7f9fc;padding:10px;border-radius:8px;margin:6px 0}.msg{background:#f1f4f8;padding:10px;border-radius:8px;margin:6px 0}.msg.me{background:#d9e8ff}.ann{background:#fff3cd;padding:10px;border-radius:8px;margin:6px 0}.badge{background:#d93025;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}.p{width:70px;height:70px;border-radius:50%;object-fit:cover}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ddd;padding:6px;text-align:center}th{background:#0b3d91;color:#fff}.commentBox{background:#f7f9fc;padding:10px;border-radius:8px;margin-top:12px}.adminBox{background:#fff8e1;border:1px solid #ffd54f;padding:12px;border-radius:8px;margin:10px 0}.libBook{background:#f7f9fc;padding:10px;border-radius:8px;margin:6px 0}#chatBox,#privateChatBox,#irisChat,#adminIrisChat{max-height:300px;overflow-y:auto;background:#fff;padding:5px;border:1px solid #eee;border-radius:8px}
+@media print{body *{visibility:hidden}.printArea,.printArea *{visibility:visible}.printArea{position:absolute;left:0;top:0;width:100%}}
+</style></head><body>
+<header><h1 id="schoolName">JINA LA SHULE</h1><h1>MWALIMU BORA</h1><p id="slogan">Elimu Bora, Mwalimu Bora, Taifa Bora</p></header>
+<div id="authBox" class="card"><h3 id="authT">Ingia</h3><label>Lugha / Language:</label><select id="lang" onchange="setLang()"><option value="sw">Kiswahili</option><option value="en">English</option></select><input id="email" placeholder="Email" type="email"><input id="password" placeholder="Password" type="password"><button class="b" onclick="login()" id="btnLogin">INGIA</button><button class="g" onclick="register()" id="btnReg">JISAJILI MPYA</button><p id="status" style="font-size:12px;color:#555"></p><p style="font-size:12px">Admin: josephatsilondwa2@gmail.com - Jisajili na email hiyo ili uwe Admin.</p></div>
+<div id="main" class="hidden"><div class="tabs"><button onclick="tab('profile')">👤 Profile</button><button onclick="tab('students')">👨‍🎓 Wanafunzi</button><button onclick="tab('results')">📊 Matokeo</button><button onclick="tab('saved')">💾 Saved</button><button onclick="tab('chat')">💬 Chat</button><button onclick="tab('irisBox')">✨ Iris</button><button onclick="tab('library')">📚 Library</button><button onclick="tab('setting')">⚙️ Setting</button><button id="t7" onclick="tab('admin')" style="display:none;background:#d93025;color:#fff">🛡️ Admin</button></div>
+<div id="announceBox"></div><!-- CODE 5 PART 2: PROFILE + WANAFUNZI + MATOKEO + SAVED -->
+<div id="profile" class="card"><h3>👤 Wasifu Wangu</h3>
+<img id="myPic" class="p" src="" style="display:none"><div id="myInitial" style="width:70px;height:70px;border-radius:50%;background:#0b3d91;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold">?</div><br>
+<div id="roleBadge"></div>
+<input id="pName" placeholder="Jina Kamili *"><input id="pPhone" placeholder="Namba ya Simu *">
+<label style="font-size:13px;font-weight:bold">Chagua Picha kutoka Gallery (itahifadhiwa Firebase Storage):</label>
+<input id="pPhotoFile" type="file" accept="image/*" onchange="onPhotoPick(event)">
+<input id="pPhoto" placeholder="Link ya Picha (hiari)" readonly>
+<input id="pSubjects" placeholder="Masomo Unayofundisha *">
+<input id="pClasses" placeholder="Madarasa Unayofundisha">
+<textarea id="pBio" placeholder="Maelezo kuhusu wewe"></textarea>
+<button class="g" onclick="saveProfile()" id="btnSaveProfile">HIFADHI PROFILE</button><p id="myInfo"></p><p id="profileWarn" style="color:#d93025;font-weight:bold"></p></div>
+
+<div id="students" class="card hidden"><h3>👨‍🎓 Wanafunzi</h3>
+<select id="filterClass" onchange="renderStudents()"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select>
+<div id="adminAddBox" style="display:none"><input id="sName" placeholder="Jina la Mwanafunzi"><select id="sGender"><option>Mvulana</option><option>Msichana</option></select><input id="sParent" placeholder="Jina / Namba ya Mzazi"><button class="g" onclick="addStudent()">ONGEZA MWANAFUNZI 1</button>
+<hr><label style="font-weight:bold">Ongeza Majina Mengi kwa Pamoja:</label>
+<textarea id="bulkNames" rows="5" placeholder="Juma Ali&#10;Neema Peter"></textarea><button class="g" onclick="addBulkStudents()">ONGEZA MAJINA YOTE</button></div>
+<input id="searchS" placeholder="Tafuta mwanafunzi..." oninput="renderStudents()"><div id="studentList"></div>
+<div class="commentBox"><h4>💭 Comments za Wanafunzi</h4><textarea id="comText_students" placeholder="Andika comment..."></textarea><button class="b" onclick="addComment('students')">ONGEZA COMMENT</button><div id="comList_students"></div></div></div>
+
+<div id="results" class="card hidden"><h3>📊 Matokeo ya Mtihani</h3>
+<p style="font-size:12px;color:#555">Acha WAZI kama HASOMI somo. Weka 0 kama anasoma na amepata sifuri.</p>
+<div class="row"><select id="examName" onchange="buildResultTable()"><option>Monthly</option><option>Terminal</option><option>Mock</option><option>Annual</option><option>Mid-Term</option></select><input id="examNameCustom" placeholder="Mtihani mwingine..." oninput="buildResultTable()"></div>
+<select id="resClass" onchange="buildResultTable()"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select>
+<div class="scroll printArea" id="printArea"><h2 id="printSchoolName" style="text-align:center">JINA LA SHULE</h2><h3 style="text-align:center" id="printTitle">Mtihani: Monthly - Form 1</h3>
+<table><thead><tr><th>S/N</th><th>Jina</th><th>Chem</th><th>Kisw</th><th>Bio</th><th>Civ</th><th>His</th><th>Geo</th><th>B/Maths</th><th>Eng</th><th>Phys</th><th>HTM</th><th>LitEng</th><th>Average</th><th>Division</th><th>Point</th></tr></thead><tbody id="resBody"></tbody></table></div>
+<button class="g" onclick="saveAllResults()">HIFADHI MATOKEO</button><button class="b" onclick="downloadPDF()">📄 PAKUA PDF / PRINT</button><div id="resSummary"></div>
+<div class="commentBox"><h4>💭 Comments za Matokeo</h4><textarea id="comText_results" placeholder="Andika comment..."></textarea><button class="b" onclick="addComment('results')">ONGEZA COMMENT</button><div id="comList_results"></div></div></div>
+
+<div id="saved" class="card hidden"><h3>💾 Saved - Matokeo kwa Table</h3>
+<select id="savedClass" onchange="loadSaved()"><option value="All">Madarasa Yote</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select>
+<select id="savedExam" onchange="loadSaved()"><option value="All">Mtihani Yote</option><option>Monthly</option><option>Terminal</option><option>Mock</option><option>Annual</option><option>Mid-Term</option></select>
+<input id="searchSaved" placeholder="Tafuta kwa Mwalimu / Somo / Jina..." oninput="loadSaved()">
+<div class="scroll"><table><thead><tr><th>S/N</th><th>Jina</th><th>Mtihani</th><th>Darasa</th><th>Chem</th><th>Kisw</th><th>Bio</th><th>Civ</th><th>His</th><th>Geo</th><th>B/Maths</th><th>Eng</th><th>Phys</th><th>HTM</th><th>LitEng</th><th>Avg</th><th>Div</th><th>Pts</th><th>Mwalimu</th><th id="savedDelHead" style="display:none">Futa</th></tr></thead><tbody id="savedBody"></tbody></table></div>
+<div id="savedRemaining"></div>
+<div class="commentBox"><h4>💭 Comments za Saved</h4><textarea id="comText_saved" placeholder="Andika comment..."></textarea><button class="b" onclick="addComment('saved')">ONGEZA COMMENT</button><div id="comList_saved"></div></div></div><!-- CODE 5 PART 3: CHAT + IRIS + LIBRARY + SETTING + ADMIN -->
+<div id="chat" class="card hidden"><h3>💬 Chat ya Walimu</h3><div id="chatBox"></div><input id="chatMsg" placeholder="Andika ujumbe..."><button class="b" onclick="sendChat()">TUMA CHAT</button>
+<hr><h3>🔒 Private Chat na Admin</h3><div id="privateChatBox"></div><input id="privateMsg" placeholder="Andika ujumbe kwa Admin..."><button class="b" onclick="sendPrivateChat()">TUMA KWA ADMIN</button>
+<div class="commentBox"><h4>💭 Comments za Chat</h4><textarea id="comText_chat" placeholder="Andika comment..."></textarea><button class="b" onclick="addComment('chat')">ONGEZA COMMENT</button><div id="comList_chat"></div></div></div>
+
+<div id="irisBox" class="card hidden"><h3>✨ Iris - Msaidizi Wako</h3><p id="irisDesc" style="font-size:13px;color:#555">Uliza chochote - matokeo, wanafunzi, elimu, maisha, mapenzi. Iris anakujua wewe tu.</p><div id="irisChat"></div><input id="irisQ" placeholder="Uliza Iris chochote..."><button class="g" onclick="askIris()">ULIZA IRIS</button></div>
+
+<div id="library" class="card hidden"><h3>📚 Library - Vitabu</h3>
+<div id="adminLibBox"><input id="libTitle" placeholder="Jina la Kitabu"><select id="libSubject"><option>All</option><option>Chemistry</option><option>Kiswahili</option><option>Biology</option><option>Civics</option><option>History</option><option>Geography</option><option>Basic Maths</option><option>English</option><option>Physics</option><option>HTM</option><option>LitEng</option></select><input id="libFile" type="file" accept=".pdf"><button class="g" onclick="uploadBook()">PAKIA KITABU</button></div>
+<select id="libFilter" onchange="loadLibrary()"><option value="All">Somo - Vyote</option><option>Chemistry</option><option>Kiswahili</option><option>Biology</option><option>Civics</option><option>History</option><option>Geography</option><option>Basic Maths</option><option>English</option><option>Physics</option><option>HTM</option><option>LitEng</option></select>
+<input id="libSearch" placeholder="Tafuta kitabu..." oninput="loadLibrary()"><div id="libList"></div>
+<div class="commentBox"><h4>💭 Comments za Library</h4><textarea id="comText_library" placeholder="Andika comment..."></textarea><button class="b" onclick="addComment('library')">ONGEZA COMMENT</button><div id="comList_library"></div></div></div>
+
+<div id="setting" class="card hidden"><h3>⚙️ Setting</h3><label>Lugha:</label><select id="lang2" onchange="$('lang').value=this.value;setLang()"><option value="sw">Kiswahili</option><option value="en">English</option></select>
+<input id="schoolNameInput" placeholder="Jina la Shule"><input id="schoolRegion" placeholder="Mkoa"><input id="schoolDistrict" placeholder="Wilaya"><input id="schoolWard" placeholder="Kata"><button class="g" onclick="saveSchool()">HIFADHI SHULE</button>
+<hr><p id="storageInfo"></p><button class="b" onclick="loadStorageInfo()">ANGALIA STORAGE</button>
+<hr><button class="r" onclick="logout()">TOKA / LOGOUT</button></div>
+
+<div id="admin" class="card hidden"><h3>🛡️ Admin - MWALIMU BORA</h3>
+<div class="adminBox"><h4>📢 Tangazo</h4><textarea id="annText" placeholder="Andika tangazo..."></textarea><button class="b" onclick="publishAnn()">CHAPISHA TANGAZO</button><div id="annList"></div></div>
+<div class="adminBox"><h4>👥 Walimu Wote</h4><div id="adminList"></div></div>
+<div class="adminBox"><h4>💬 Chats Zote</h4><div id="adminChats"></div></div>
+<div class="adminBox"><h4>🔒 Private Chats</h4><div id="adminPrivateChats"></div>
+<label>Anza Chat na Mwalimu:</label><select id="adminChatTo"></select><input id="adminChatMsg" placeholder="Ujumbe..."><button class="b" onclick="adminStartPrivateChat()">TUMA KWA MWALIMU</button>
+<hr><label>Jibu Mwalimu:</label><select id="adminReplyTo"></select><input id="adminPrivateReply" placeholder="Jibu..."><button class="g" onclick="adminReplyPrivate()">TUMA JIBU</button></div>
+<div class="adminBox"><h4>✨ Iris wa Admin</h4><div id="adminIrisChat"></div><input id="adminIrisQ" placeholder="Uliza Iris wa Admin..."><button class="g" onclick="askAdminIris()">ULIZA</button></div>
+<div class="adminBox"><h4>💭 Comments Zote</h4><div id="adminComments"></div></div>
+<div class="adminBox"><h4>📋 Activity / Security Log</h4><div id="securityLog"></div><button class="r" onclick="clearActivityLogs()">FUTA ACTIVITY ZOTE</button></div>
+<div class="adminBox"><h4>🔑 Badilisha Password ya Admin</h4><input id="newAdminPass" placeholder="Password mpya (angalau 6)" type="password"><button class="b" onclick="changeAdminPassword()">BADILISHA PASSWORD</button></div>
+<div id="adminStartChatBox" class="hidden"></div><div id="adminIrisBox" class="hidden"></div><div id="adminAddBox" class="hidden"></div></div>
+</div><!-- CODE 5 PART 4: FIREBASE + LOGIC MWANZO -->
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,onAuthStateChanged,updatePassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,query,orderBy,where,doc,setDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBx-8h2kiYhiC6SQ6L_D3GpSwrTwSu2RJU",
+  authDomain: "mwalimu-bora-be108.firebaseapp.com",
+  projectId: "mwalimu-bora-be108",
+  storageBucket: "mwalimu-bora-be108.firebasestorage.app",
+  messagingSenderId: "608850353884",
+  appId: "1:608850353884:web:b9ac04a542ee15c02d1e19"
+};
+
+const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);const storage=getStorage(app);
+const $=id=>document.getElementById(id);
+const ADMIN_EMAIL="josephatsilondwa2@gmail.com";
+const SUBJECTS=["Chem","Kisw","Bio","Civ","His","Geo","B/Maths","Eng","Phys","HTM","LitEng"];
+let students=[],allResults=[],allBooks=[],allTeachers=[],blockedUsers=[],myProfile={},myName="",uid="",profileComplete=false,isAdminNow=false,curLang="sw";
+const isAdminEmail=e=>e&&e.toLowerCase()==ADMIN_EMAIL.toLowerCase();
+function grade(m){if(m>=75)return["A",1];if(m>=65)return["B",2];if(m>=45)return["C",3];if(m>=30)return["D",4];return["F",5];}
+function division(gs){let f=gs.filter(g=>g==5).length;if(f>=1)return{div:"IV",sum:gs.reduce((a,b)=>a+b,0)};let s=gs.reduce((a,b)=>a+b,0);if(s>=7&&s<=17)return{div:"I",sum:s};if(s>=18&&s<=21)return{div:"II",sum:s};if(s>=22&&s<=25)return{div:"III",sum:s};return{div:"IV",sum:s};}
+function getExamName(){let c=$("examNameCustom").value.trim();return c||$("examName").value;}
+window.saveSchool=()=>{let n=$("schoolNameInput").value.trim();if(!n)return alert("Jaza Jina la Shule");localStorage.setItem("bt_school",n);localStorage.setItem("bt_region",$("schoolRegion").value);localStorage.setItem("bt_district",$("schoolDistrict").value);localStorage.setItem("bt_ward",$("schoolWard").value);applySchool();alert("Shule Imehifadhiwa!");};
+window.applySchool=()=>{let n=localStorage.getItem("bt_school")||"JINA LA SHULE";$("schoolName").innerText=n;$("printSchoolName").innerText=n;if($("schoolNameInput")){$("schoolNameInput").value=localStorage.getItem("bt_school")||"";$("schoolRegion").value=localStorage.getItem("bt_region")||"";$("schoolDistrict").value=localStorage.getItem("bt_district")||"";$("schoolWard").value=localStorage.getItem("bt_ward")||"";}};
+  </script>
