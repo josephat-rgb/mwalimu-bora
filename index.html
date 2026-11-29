@@ -5,7 +5,7 @@
 @media print{body *{visibility:hidden}.printArea,.printArea *{visibility:visible}.printArea{position:absolute;left:0;top:0;width:100%}}
 </style></head><body>
 <header><h1 id="schoolName">JINA LA SHULE</h1><h1>MWALIMU BORA</h1><p id="slogan">Elimu Bora, Mwalimu Bora, Taifa Bora</p></header>
-<div id="authBox" class="card"><h3 id="authT">Ingia</h3><label>Lugha / Language:</label><select id="lang" onchange="setLang()"><option value="sw">Kiswahili</option><option value="en">English</option></select><input id="email" placeholder="Email" type="email"><input id="password" placeholder="Password" type="password"><button class="b" onclick="login()" id="btnLogin">INGIA</button><button class="g" onclick="register()" id="btnReg">JISAJILI MPYA</button><p id="status" style="font-size:12px;color:#555"></p><p style="font-size:12px">Admin: josephatsilondwa2@gmail.com - Jisajili na email hiyo ili uwe Admin.</p></div>
+<div id="authBox" class="card"><h3 id="authT">Ingia</h3><label>Lugha / Language:</label><select id="lang" onchange="setLang()"><option value="sw">Kiswahili</option><option value="en">English</option></select><input id="email" placeholder="Email" type="email"><input id="password" placeholder="Password" type="password"><button class="b" onclick="login()" id="btnLogin">INGIA</button><button class="g" onclick="register()" id="btnReg">JISAJILI MPYA</button><p id="status" style="font-size:12px;color:#555"></p></div>
 <div id="main" class="hidden"><div class="tabs"><button onclick="tab('profile')">👤 Profile</button><button onclick="tab('students')">👨‍🎓 Wanafunzi</button><button onclick="tab('results')">📊 Matokeo</button><button onclick="tab('saved')">💾 Saved</button><button onclick="tab('chat')">💬 Chat</button><button onclick="tab('irisBox')">✨ Iris</button><button onclick="tab('library')">📚 Library</button><button onclick="tab('setting')">⚙️ Setting</button><button id="t7" onclick="tab('admin')" style="display:none;background:#d93025;color:#fff">🛡️ Admin</button></div>
 <div id="announceBox"></div>
 <div id="profile" class="card"><h3>👤 Wasifu Wangu</h3>
@@ -71,8 +71,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updatePassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,addDoc,getDocs,doc,setDoc,deleteDoc,query,where,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-// WEKA CONFIG YAKO HAPA - copy kutoka PART 4 ya zamani
-const firebaseConfig={apiKey:"WEKA APIKEY YAKO",authDomain:"WEKA AUTHDOMAIN YAKO",projectId:"WEKA PROJECTID YAKO",storageBucket:"WEKA STORAGEBUCKET YAKO",messagingSenderId:"WEKA SENDERID YAKO",appId:"WEKA APPID YAKO"};
+const firebaseConfig={apiKey:"AIzaSyBx-8h2kiYhiC6SQ6L_D3GpSwrTwSu2RJU",authDomain:"mwalimu-bora-be108.firebaseapp.com",projectId:"mwalimu-bora-be108",storageBucket:"mwalimu-bora-be108.firebasestorage.app",messagingSenderId:"608850353884",appId:"1:608850353884:web:b9ac04a542ee15c02d1e19"};
 const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);const storage=getStorage(app);
 const ADMIN_EMAIL="josephatsilondwa2@gmail.com";const SUBJECTS=["Chem","Kisw","Bio","Civ","His","Geo","B/Maths","Eng","Phys","HTM","LitEng"];
 let uid="",myName="",myProfile={},profileComplete=false,isAdminNow=false,curLang="sw",students=[],allResults=[],allTeachers=[],allBooks=[],blockedUsers=[],schoolData={};
